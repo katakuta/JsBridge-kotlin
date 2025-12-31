@@ -23,12 +23,15 @@ class HomeActivity : ComponentActivity() {
         // List 1: Native Pages
         val nativeItems =
                 listOf(
-                        CardItem("Native Test 1", "Go to /test/page1"),
+                        CardItem("Native Test", "Go to /test/page1"),
+                        CardItem("Bridge Test", "JsBridge Demo"),
                 )
         val adapter1 =
                 CardAdapter(nativeItems) { item ->
-                    // 跳转至原生测试页面
-                    startActivity(Intent(this, NativeTestActivity::class.java))
+                    when (item.title) {
+                        "Bridge Test" -> startActivity(Intent(this, BridgeTestActivity::class.java))
+                        else -> startActivity(Intent(this, NativeTestActivity::class.java))
+                    }
                 }
         binding.rvList1.adapter = adapter1
         // layoutManager 已经在 XML 中设置了，但为了保险起见，可以在代码中再确认，或者不做。
